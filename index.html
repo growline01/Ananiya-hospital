@@ -229,7 +229,7 @@ nav.main a:hover::after{width:100%}
 /* ---------- care center ---------- */
 .ai-sec{background:var(--navy);color:#fff;position:relative;overflow:hidden}
 .ai-sec::before{content:"";position:absolute;right:-120px;top:-120px;width:520px;height:520px;border-radius:50%;background:rgba(94,171,73,.10)}
-.ai-sec .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.ai-sec .wrap{position:relative;z-index:2;max-width:760px}
 .ai-sec h2{color:#fff;font-size:clamp(28px,3.4vw,40px);margin-bottom:18px}
 .ai-sec p{color:#b9cddc;font-size:16.5px;margin-bottom:26px}
 .ai-sec .eyebrow{color:var(--green)}
@@ -267,7 +267,6 @@ nav.main a:hover::after{width:100%}
 .ai-demo-head small i{width:6px;height:6px;border-radius:50%;background:var(--green);display:inline-block;box-shadow:0 0 0 3px rgba(94,171,73,.22);animation:pulse 2s infinite}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 3px rgba(94,171,73,.22)}50%{box-shadow:0 0 0 6px rgba(94,171,73,.06)}}
 .ai-demo-head small .sep{opacity:.45}
-@media(max-width:980px){.ai-sec .wrap{grid-template-columns:1fr;gap:44px}}
 
 /* ---------- chat ---------- */
 .chat-body{
@@ -666,23 +665,10 @@ footer{background:var(--navy-3);color:#8fb0c7;padding:56px 0 28px;font-size:14px
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
           <span data-i18n="ai.cta">የግንኙነት መረጃ ይመልከቱ</span>
         </a>
-        <button type="button" class="btn btn-chat-alt" id="focusInlineChat">
+        <button type="button" class="btn btn-chat-alt" id="openFloatingFromSection">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.1A8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></svg>
           <span data-i18n="ai.chatbtn">ቻት ቦቱን ይጠቀሙ</span>
         </button>
-      </div>
-    </div>
-
-    <div class="ai-demo rv">
-      <div class="ai-demo-head">
-        <div class="av"><img src="images/logo-mark.png" alt=""></div>
-        <div class="hd-txt"><b data-i18n="ai.botname">አናኒያ እንክብካቤ</b><small><i></i> <span data-i18n="ai.online">በመስመር ላይ</span><span class="sep">·</span><span data-i18n="ai.tagline">የእንክብካቤ አጋዥ</span></small></div>
-      </div>
-      <div class="chat-body" id="chatInline"></div>
-      <div class="chips" id="chipsInline"></div>
-      <div class="chat-input">
-        <input type="text" id="inputInline" placeholder="ጥያቄዎን ይጻፉ..." aria-label="ጥያቄ">
-        <button data-send="inline" aria-label="ላክ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m22 2-7 20-4-9-9-4 20-7z"/></svg></button>
       </div>
     </div>
   </div>
@@ -880,7 +866,6 @@ footer{background:var(--navy-3);color:#8fb0c7;padding:56px 0 28px;font-size:14px
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
         <small data-i18n="contact.address">አድራሻ</small>
         <b><a href="https://maps.app.goo.gl/n7KaAdZxKvWmfPah7" target="_blank" rel="noopener" data-i18n="contact.addrval">አረካ፣ ወላይታ </a></b>
-
       </div>
       <div class="c-card rv">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></div>
@@ -933,7 +918,7 @@ footer{background:var(--navy-3);color:#8fb0c7;padding:56px 0 28px;font-size:14px
     <div class="f-bot">
       <span>© <span id="yr">2026</span> <span data-i18n="footer.copy">አናኒያ ሆስፒታል። መብቱ በህግ የተጠበቀ ነው።</span></span>
       <span data-i18n="footer.disc">ይህ ዌብሳይት የመረጃ አገልግሎት ነው፤ የህክምና ምክር አይሰጥም።</span>
- <span>Developed by tekletsadek</span>
+      <span>Developed by tekletsadek</span>
     </div>
   </div>
 </footer>
@@ -1035,7 +1020,7 @@ footer{background:var(--navy-3);color:#8fb0c7;padding:56px 0 28px;font-size:14px
       "contact.addrval":"አረካ፣ ወላይታ","contact.callnow":"አሁን ይደውሉ","contact.book":"ቀጠሮ ያዙ",
       "footer.about":"ዘመናዊ የህክምና አገልግሎት በእንክብካቤና በብቃት። ለእርስዎና ለቤተሰብዎ ጤና።",
       "footer.services":"አገልግሎቶች","footer.quick":"ፈጣን አገናኞች","footer.contact":"አግኙን",
-      "footer.copy":"አናኒያ ሆስፒታ። መብቱ በህግ የተጠበቀ ነው።",
+      "footer.copy":"አናኒያ ሆስፒታል። መብቱ በህግ የተጠበቀ ነው።",
       "footer.disc":"ይህ ዌብሳይት የመረጃ አገልግሎት ነው፤ የህክምና ምክር አይሰጥም።"
     },
     en: {
@@ -1128,8 +1113,8 @@ footer{background:var(--navy-3);color:#8fb0c7;padding:56px 0 28px;font-size:14px
       b.classList.toggle('on', b.getAttribute('data-lang') === l);
     });
     document.title = l === 'am' ? 'አናኒያ ሆስፒታል — የመጀመሪያ ደረጃ ሆስፒታል' : 'Ananiya Hospital — Primary Hospital';
-    document.getElementById('inputInline').placeholder = l === 'am' ? 'ጥያቄዎን ይጻፉ...' : 'Type your question...';
-    document.getElementById('inputPanel').placeholder = l === 'am' ? 'ጥያቄዎን ይጻፉ...' : 'Type your question...';
+    var inpPanel = document.getElementById('inputPanel');
+    if (inpPanel) inpPanel.placeholder = l === 'am' ? 'ጥያቄዎን ይጻፉ...' : 'Type your question...';
     document.getElementById('note').placeholder = l === 'am' ? 'ስለ ሁኔታዎ በአጭሩ ይግለጹ...' : 'Briefly describe your situation...';
     document.getElementById('name').placeholder = l === 'am' ? 'ስምዎን ይጻፉ' : 'Enter your name';
     try { localStorage.setItem('ananiya_lang', l); } catch(e){}
@@ -1282,6 +1267,7 @@ footer{background:var(--navy-3);color:#8fb0c7;padding:56px 0 28px;font-size:14px
     var body = document.getElementById(bodyId);
     var chipsEl = document.getElementById(chipsId);
     var input = document.getElementById(inputId);
+    if (!body || !chipsEl || !input) return null;
     var started = false;
 
     function scroll(){ body.scrollTop = body.scrollHeight; }
@@ -1357,46 +1343,32 @@ footer{background:var(--navy-3);color:#8fb0c7;padding:56px 0 28px;font-size:14px
     return api;
   }
 
-  var inlineChat = makeChat('chatInline', 'chipsInline', 'inputInline', 'inline');
   var panelChat = makeChat('chatPanel', 'chipsPanel', 'inputPanel', 'panel');
 
   window.__refreshChats = function(){
     chats.forEach(function(c){ c.reset(); });
   };
 
-  var focusBtn = document.getElementById('focusInlineChat');
-  if (focusBtn) {
-    focusBtn.addEventListener('click', function(){
-      inlineChat.greet();
-      var inp = document.getElementById('inputInline');
-      inp.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      setTimeout(function(){ inp.focus(); }, 350);
-    });
-  }
-
-  /* greet inline when scrolled into view */
-  var aiSec = document.getElementById('assistant');
-  if ('IntersectionObserver' in window) {
-    var io2 = new IntersectionObserver(function(es){
-      es.forEach(function(e){ if (e.isIntersecting) { inlineChat.greet(); io2.disconnect(); } });
-    }, { threshold: 0.25 });
-    io2.observe(aiSec);
-  } else { inlineChat.greet(); }
-
   /* ---------- floating panel ---------- */
   var fab = document.getElementById('fab');
   var panel = document.getElementById('panel');
   var panelClose = document.getElementById('panelClose');
-  fab.addEventListener('click', function(){
+
+  function openPanel(){
     panel.classList.add('open');
     fab.classList.add('hide');
-    panelChat.greet();
+    if (panelChat) panelChat.greet();
     setTimeout(function(){ document.getElementById('inputPanel').focus(); }, 120);
-  });
+  }
+
+  fab.addEventListener('click', openPanel);
   panelClose.addEventListener('click', function(){
     panel.classList.remove('open');
     fab.classList.remove('hide');
   });
+
+  var openFromSec = document.getElementById('openFloatingFromSection');
+  if (openFromSec) openFromSec.addEventListener('click', openPanel);
 
   /* =========================================================
      APPOINTMENT FORM
